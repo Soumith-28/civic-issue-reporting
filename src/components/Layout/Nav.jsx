@@ -97,7 +97,16 @@ export default function CivicPulseNavbar() {
                 : 'text-gray-600 hover:text-gray-900'
                 }`}
             >
-              Dashboard
+              Community
+            </Link>
+            <Link
+              to="/admin"
+              className={`text-sm font-medium transition-colors ${activeLink === 'admin'
+                ? 'text-blue-600'
+                : 'text-gray-600 hover:text-gray-900'
+                }`}
+            >
+              Admin
             </Link>
           </div>
 
@@ -160,7 +169,17 @@ export default function CivicPulseNavbar() {
               : 'text-gray-700 hover:bg-gray-100'
               }`}
           >
-            Dashboard
+            Community
+          </Link>
+
+          <Link
+            to="/admin"
+            className={`block w-full text-left text-base font-medium py-2 px-4 rounded-lg transition-colors ${activeLink === 'admin'
+              ? 'bg-blue-50 text-blue-700'
+              : 'text-gray-700 hover:bg-gray-100'
+              }`}
+          >
+            Admin
           </Link>
 
           {/* Guest mode notice in mobile menu */}

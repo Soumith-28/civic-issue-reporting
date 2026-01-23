@@ -1,5 +1,6 @@
 import React from 'react';
 import { MapContainer, TileLayer } from 'react-leaflet';
+import { Link } from 'react-router-dom';
 import 'leaflet/dist/leaflet.css';
 
 // Map Hero Component
@@ -33,9 +34,9 @@ const CommunityMapHero = () => {
                         CivicPulse is a community-driven platform that lets citizens report local issues, support public concerns, and promote civic transparency through shared updates and collective participation..
                     </p>
                     <div className="mt-8 pointer-events-auto">
-                        <button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-full shadow-lg transition-all transform hover:scale-105">
+                        <Link to="/report-issue" className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-full shadow-lg transition-all transform hover:scale-105">
                             Get Started
-                        </button>
+                        </Link>
                     </div>
                 </div>
             </div>
