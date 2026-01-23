@@ -1,10 +1,22 @@
 import React, { useState, useEffect } from 'react';
 import { User, Menu, X } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
 
 export default function CivicPulseNavbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [activeLink, setActiveLink] = useState('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
+
+  // Determine active link based on current path
+  const getActiveLink = () => {
+    const path = location.pathname;
+    if (path === '/' || path === '/home') return 'home';
+    if (path === '/report-issue') return 'report';
+    if (path === '/dashboard') return 'dashboard';
+    return 'home';
+  };
+
+  const activeLink = getActiveLink();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -15,24 +27,22 @@ export default function CivicPulseNavbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Optional: close mobile menu when user clicks a link
-  const handleLinkClick = (link) => {
-    setActiveLink(link);
+  // Close mobile menu when route changes
+  useEffect(() => {
     setMobileMenuOpen(false);
-  };
+  }, [location.pathname]);
 
   return (
     <>
       {/* Navbar */}
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 bg-white transition-shadow duration-300 ${
-          scrolled ? 'shadow-md' : 'shadow-sm'
-        }`}
+        className={`fixed top-0 left-0 right-0 z-[1000] bg-white transition-shadow duration-300 ${scrolled ? 'shadow-md' : 'shadow-sm'
+          }`}
         style={{ height: '64px' }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between">
           {/* Left: Logo + Name */}
-          <div className="flex items-center gap-3">
+          <Link to="/" className="flex items-center gap-3">
             <div className="w-9 h-9 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
               <svg
                 className="w-5 h-5 text-white"
@@ -58,40 +68,37 @@ export default function CivicPulseNavbar() {
               <div className="font-bold text-gray-900 text-lg">CivicPulse</div>
               <div className="text-xs text-gray-500 -mt-1">Citizen Issues. Public Action.</div>
             </div>
-          </div>
+          </Link>
 
           {/* Center: Desktop Navigation Links */}
           <div className="hidden md:flex items-center gap-8">
-            <button
-              onClick={() => handleLinkClick('home')}
-              className={`text-sm font-medium transition-colors ${
-                activeLink === 'home'
-                  ? 'text-blue-600'
-                  : 'text-gray-600 hover:text-gray-900'
-              }`}
+            <Link
+              to="/"
+              className={`text-sm font-medium transition-colors ${activeLink === 'home'
+                ? 'text-blue-600'
+                : 'text-gray-600 hover:text-gray-900'
+                }`}
             >
               Home
-            </button>
-            <button
-              onClick={() => handleLinkClick('report')}
-              className={`text-sm font-medium transition-colors ${
-                activeLink === 'report'
-                  ? 'text-blue-600'
-                  : 'text-gray-600 hover:text-gray-900'
-              }`}
+            </Link>
+            <Link
+              to="/report-issue"
+              className={`text-sm font-medium transition-colors ${activeLink === 'report'
+                ? 'text-blue-600'
+                : 'text-gray-600 hover:text-gray-900'
+                }`}
             >
               Report Issue
-            </button>
-            <button
-              onClick={() => handleLinkClick('dashboard')}
-              className={`text-sm font-medium transition-colors ${
-                activeLink === 'dashboard'
-                  ? 'text-blue-600'
-                  : 'text-gray-600 hover:text-gray-900'
-              }`}
+            </Link>
+            <Link
+              to="/dashboard"
+              className={`text-sm font-medium transition-colors ${activeLink === 'dashboard'
+                ? 'text-blue-600'
+                : 'text-gray-600 hover:text-gray-900'
+                }`}
             >
               Dashboard
-            </button>
+            </Link>
           </div>
 
           {/* Right: User Action + Mobile Hamburger */}
@@ -122,43 +129,39 @@ export default function CivicPulseNavbar() {
 
       {/* Mobile Menu Overlay / Dropdown */}
       <div
-        className={`md:hidden fixed inset-x-0 top-[64px] bg-white shadow-lg transition-all duration-300 ease-in-out overflow-hidden z-40 ${
-          mobileMenuOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'
-        }`}
+        className={`md:hidden fixed inset-x-0 top-[64px] bg-white shadow-lg transition-all duration-300 ease-in-out overflow-hidden z-[999] ${mobileMenuOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'
+          }`}
       >
         <div className="px-4 py-6 space-y-5">
-          <button
-            onClick={() => handleLinkClick('home')}
-            className={`block w-full text-left text-base font-medium py-2 px-4 rounded-lg transition-colors ${
-              activeLink === 'home'
-                ? 'bg-blue-50 text-blue-700'
-                : 'text-gray-700 hover:bg-gray-100'
-            }`}
+          <Link
+            to="/"
+            className={`block w-full text-left text-base font-medium py-2 px-4 rounded-lg transition-colors ${activeLink === 'home'
+              ? 'bg-blue-50 text-blue-700'
+              : 'text-gray-700 hover:bg-gray-100'
+              }`}
           >
             Home
-          </button>
+          </Link>
 
-          <button
-            onClick={() => handleLinkClick('report')}
-            className={`block w-full text-left text-base font-medium py-2 px-4 rounded-lg transition-colors ${
-              activeLink === 'report'
-                ? 'bg-blue-50 text-blue-700'
-                : 'text-gray-700 hover:bg-gray-100'
-            }`}
+          <Link
+            to="/report-issue"
+            className={`block w-full text-left text-base font-medium py-2 px-4 rounded-lg transition-colors ${activeLink === 'report'
+              ? 'bg-blue-50 text-blue-700'
+              : 'text-gray-700 hover:bg-gray-100'
+              }`}
           >
             Report Issue
-          </button>
+          </Link>
 
-          <button
-            onClick={() => handleLinkClick('dashboard')}
-            className={`block w-full text-left text-base font-medium py-2 px-4 rounded-lg transition-colors ${
-              activeLink === 'dashboard'
-                ? 'bg-blue-50 text-blue-700'
-                : 'text-gray-700 hover:bg-gray-100'
-            }`}
+          <Link
+            to="/dashboard"
+            className={`block w-full text-left text-base font-medium py-2 px-4 rounded-lg transition-colors ${activeLink === 'dashboard'
+              ? 'bg-blue-50 text-blue-700'
+              : 'text-gray-700 hover:bg-gray-100'
+              }`}
           >
             Dashboard
-          </button>
+          </Link>
 
           {/* Guest mode notice in mobile menu */}
           <div className="pt-4 border-t border-gray-200">
@@ -167,11 +170,6 @@ export default function CivicPulseNavbar() {
             </span>
           </div>
         </div>
-      </div>
-
-      {/* Just for demo spacing — remove in real app or adjust */}
-      <div className="min-h-screen bg-gray-50 pt-16">
-        {/* Your page content goes here */}
       </div>
     </>
   );

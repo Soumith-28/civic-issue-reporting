@@ -1,23 +1,27 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import App from './App'
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Home from './pages/Home';
+import Nav from './components/Layout/Nav'
+import Footer from './components/Layout/Footer'
 import './index.css'
-import Nav from '../src/components/Layout/Nav';
-import Footer from '../src/components/Layout/Footer'
-import IssueCard from '../src/components/issue/IssueCard' 
-import IssueForm from '../src/components/issue/IssueForm'
-import StatusBadge  from './components/issue/StatusBadge';
-import UpVoteBuuton from './components/issue/UpvoteButton'
+import IssueCard from './components/issue/IssueCard';
+function App() {
+  return (
+    <BrowserRouter>
+      <Nav />
+      <Routes>
+        <Route path="/" element={<Home />} />
+
+      </Routes>
+      <IssueCard />
+      <Footer />
+    </BrowserRouter>
+  );
+}
 
 ReactDOM.createRoot(document.getElementById('root')).render(
-  <React>
-    <>
-  <Nav />
-  <IssueCard />
-  <IssueForm />
-  <StatusBadge />
-  <UpVoteButton />
-  <Footer />
-</>
-  </React>
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
 )
