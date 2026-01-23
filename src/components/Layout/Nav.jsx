@@ -1,11 +1,17 @@
 import React, { useState, useEffect } from 'react';
-import { User, Menu, X } from 'lucide-react';
+import { User, Menu, X, LogOut, ChevronDown } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
+import LoginModal from '../auth/LoginModal';
 
 export default function CivicPulseNavbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [loginModalOpen, setLoginModalOpen] = useState(false);
+  const [userDropdownOpen, setUserDropdownOpen] = useState(false);
+
   const location = useLocation();
+  const { user, logout } = useAuth();
 
   // Determine active link based on current path
   const getActiveLink = () => {
@@ -112,13 +118,57 @@ export default function CivicPulseNavbar() {
 
           {/* Right: User Action + Mobile Hamburger */}
           <div className="flex items-center gap-3 md:gap-6">
-            <span className="hidden sm:inline-flex text-xs font-medium text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
-              Guest Mode
-            </span>
+            {!user ? (
+              <>
+                <span className="hidden sm:inline-flex text-xs font-medium text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
+                  Guest Mode
+                </span>
+                <button
+                  onClick={() => setLoginModalOpen(true)}
+                  className="w-9 h-9 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-200 transition-colors"
+                >
+                  <User className="w-5 h-5 text-gray-600" />
+                </button>
+              </>
+            ) : (
+              <div className="relative">
+                <button
+                  onClick={() => setUserDropdownOpen(!userDropdownOpen)}
+                  className="flex items-center gap-2 focus:outline-none"
+                >
+                  <img
+                    src={user.avatar}
+                    alt={user.name}
+                    className="w-9 h-9 rounded-full border border-gray-200 object-cover"
+                  />
+                  <div className="hidden md:block text-left">
+                    <div className="text-sm font-medium text-gray-900 leading-none">{user.name}</div>
+                    <div className="text-xs text-gray-500 mt-1">Citizen</div>
+                  </div>
+                  <ChevronDown className="w-4 h-4 text-gray-500 hidden md:block" />
+                </button>
 
-            <button className="w-9 h-9 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-200 transition-colors">
-              <User className="w-5 h-5 text-gray-600" />
-            </button>
+                {/* Dropdown Menu */}
+                {userDropdownOpen && (
+                  <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-1 border border-gray-100 duration-100">
+                    <div className="px-4 py-3 border-b border-gray-100 md:hidden">
+                      <p className="text-sm font-medium text-gray-900">{user.name}</p>
+                      <p className="text-xs text-gray-500 truncate">{user.email}</p>
+                    </div>
+                    <button
+                      onClick={() => {
+                        logout();
+                        setUserDropdownOpen(false);
+                      }}
+                      className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 flex items-center gap-2"
+                    >
+                      <LogOut className="w-4 h-4" />
+                      Sign Out
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
 
             {/* Hamburger button - visible only on mobile/tablet */}
             <button
@@ -184,12 +234,47 @@ export default function CivicPulseNavbar() {
 
           {/* Guest mode notice in mobile menu */}
           <div className="pt-4 border-t border-gray-200">
-            <span className="inline-flex text-sm font-medium text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
-              Guest Mode
-            </span>
+            {user ? (
+              <div className="space-y-3 px-2">
+                <div className="flex items-center gap-3">
+                  <img src={user.avatar} alt={user.name} className="w-10 h-10 rounded-full border border-gray-200" />
+                  <div>
+                    <p className="text-sm font-medium text-gray-900">{user.name}</p>
+                    <p className="text-xs text-gray-500">{user.email}</p>
+                  </div>
+                </div>
+                <button
+                  onClick={() => {
+                    logout();
+                    setMobileMenuOpen(false);
+                  }}
+                  className="w-full flex items-center gap-2 text-red-600 px-2 py-2 text-sm font-medium hover:bg-red-50 rounded-lg transition-colors"
+                >
+                  <LogOut className="w-4 h-4" />
+                  Sign Out
+                </button>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-3">
+                <span className="inline-flex w-fit text-sm font-medium text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
+                  Guest Mode
+                </span>
+                <button
+                  onClick={() => {
+                    setLoginModalOpen(true);
+                    setMobileMenuOpen(false);
+                  }}
+                  className="w-full flex items-center justify-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+                >
+                  <User className="w-4 h-4" />
+                  Sign In
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>
+      <LoginModal isOpen={loginModalOpen} onClose={() => setLoginModalOpen(false)} />
     </>
   );
 }

@@ -9,20 +9,23 @@ import Nav from './components/Layout/Nav'
 import Footer from './components/Layout/Footer'
 import './index.css'
 import { IssueProvider } from './context/IssueContext';
+import { AuthProvider } from './context/AuthContext';
 function App() {
   return (
     <IssueProvider>
-      <BrowserRouter>
-        <Nav />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/admin" element={<AdminDashBoard />} />
-          <Route path="/report-issue" element={<ReportIssue />} />
+      <AuthProvider>
+        <BrowserRouter>
+          <Nav />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/admin" element={<AdminDashBoard />} />
+            <Route path="/report-issue" element={<ReportIssue />} />
 
-        </Routes>
-        <Footer />
-      </BrowserRouter>
+          </Routes>
+          <Footer />
+        </BrowserRouter>
+      </AuthProvider>
     </IssueProvider>
   );
 }
