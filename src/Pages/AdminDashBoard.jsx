@@ -3,9 +3,67 @@ import { AlertTriangle, Clock, CheckCircle, Search, Filter } from 'lucide-react'
 import { useIssues } from '../context/IssueContext';
 import StatCard from '../components/dashboard/StatCard';
 
+import { jsPDF } from 'jspdf';
+import autoTable from 'jspdf-autotable';
+
 export default function AdminDashBoard() {
     const { issues, updateIssueStatus } = useIssues();
     const [filter, setFilter] = useState('All');
+
+    const handleExport = () => {
+        try {
+            console.log("Starting PDF generation...");
+            const doc = new jsPDF();
+            console.log("jsPDF instance created:", doc);
+
+            // Add Title
+            doc.setFontSize(18);
+            doc.text('CivicPulse Community Issues Report', 14, 22);
+
+            // Add Date
+            doc.setFontSize(11);
+            doc.text(`Generated on: ${new Date().toLocaleDateString()}`, 14, 30);
+
+            // Create Table
+            const tableColumn = ["Issue Title", "Location", "Category", "Priority", "Status", "Date"];
+            const tableRows = [];
+
+            if (!issues || issues.length === 0) {
+                console.warn("No issues to export!");
+            }
+
+            issues.forEach(issue => {
+                const issueData = [
+                    issue.title,
+                    issue.location,
+                    issue.category,
+                    issue.priority,
+                    issue.status,
+                    issue.date || new Date(issue.timestamp).toLocaleDateString()
+                ];
+                tableRows.push(issueData);
+            });
+
+            if (typeof autoTable !== 'function') {
+                console.error("autoTable import is not a function:", autoTable);
+                throw new Error("autoTable plugin failed to load correctly.");
+            }
+
+            autoTable(doc, {
+                head: [tableColumn],
+                body: tableRows,
+                startY: 40,
+            });
+
+            console.log("Saving PDF...");
+            doc.save('community-issues-report.pdf');
+            console.log("PDF saved.");
+
+        } catch (error) {
+            console.error("PDF Export failed:", error);
+            alert(`PDF Export Failed: ${error.message}. Check console for details.`);
+        }
+    };
 
     // Calculate Stats
     const criticalCount = issues.filter(i => i.priority === 'Critical' || i.priority === 'High').length;
@@ -39,7 +97,10 @@ export default function AdminDashBoard() {
                         <h1 className="text-3xl font-bold text-gray-900">Admin Console</h1>
                         <p className="mt-2 text-gray-600">Manage, track, and resolve community issues.</p>
                     </div>
-                    <button className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-sm">
+                    <button
+                        onClick={handleExport}
+                        className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-sm"
+                    >
                         Export Report
                     </button>
                 </div>

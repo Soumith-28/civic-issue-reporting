@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { X, Mail, Lock, LogIn } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
-export default function LoginModal({ isOpen, onClose }) {
+export default function LoginModal({ isOpen, onClose, targetRole = 'community', onSwitchToSignup }) {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const { login } = useAuth();
@@ -15,9 +15,14 @@ export default function LoginModal({ isOpen, onClose }) {
         setIsLoading(true);
         // Simulate API call
         setTimeout(() => {
-            login(email);
-            setIsLoading(false);
-            onClose();
+            try {
+                login(email, password, targetRole);
+                setIsLoading(false);
+                onClose();
+            } catch (error) {
+                alert(error.message);
+                setIsLoading(false);
+            }
         }, 1000);
     };
 
@@ -86,7 +91,10 @@ export default function LoginModal({ isOpen, onClose }) {
 
                     <div className="mt-6 text-center text-sm text-gray-500">
                         Don't have an account?{' '}
-                        <button className="text-blue-600 hover:underline font-medium">
+                        <button
+                            onClick={onSwitchToSignup}
+                            className="text-blue-600 hover:underline font-medium"
+                        >
                             Sign up
                         </button>
                     </div>

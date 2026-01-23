@@ -2,6 +2,8 @@ import React from 'react';
 import { MapContainer, TileLayer } from 'react-leaflet';
 import { Link } from 'react-router-dom';
 import 'leaflet/dist/leaflet.css';
+import RoleSelectionModal from '../components/auth/RoleSelectionModal';
+import { useAuth } from '../context/AuthContext';
 
 // Map Hero Component
 const CommunityMapHero = () => {
@@ -47,6 +49,7 @@ const CommunityMapHero = () => {
 const Home = () => {
     return (
         <div id='home' className="min-h-screen bg-gray-50 pt-16">
+            <RoleSelectionModal />
             {/* Map Hero Section */}
             <CommunityMapHero />
             {/* Issue Feed Section */}

@@ -5,13 +5,39 @@ const AuthContext = createContext();
 export function AuthProvider({ children }) {
     const [user, setUser] = useState(null);
 
-    const login = (email) => {
+    const login = (email, password, role = 'community') => {
+        // Enforce Admin Credentials
+        if (role === 'admin') {
+            if (email !== 'admin@civicpulse.com' || password !== 'admin123') {
+                throw new Error('Invalid admin credentials');
+            }
+        }
+
         // Mock login logic
         setUser({
-            name: 'Minora Dias',
+            name: role === 'admin' ? 'Administrator' : 'Minora Dias',
             email: email,
+            role: role,
             // Using a nice avatar generator
-            avatar: `https://ui-avatars.com/api/?name=Minora+Dias&background=2563eb&color=fff`
+            avatar: `https://ui-avatars.com/api/?name=${role === 'admin' ? 'Admin' : 'Minora+Dias'}&background=${role === 'admin' ? '4f46e5' : '2563eb'}&color=fff`
+        });
+    };
+
+    const signup = (name, email, password, role = 'community') => {
+        // Mock signup logic
+        setUser({
+            name: name,
+            email: email,
+            role: role,
+            avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=10b981&color=fff`
+        });
+    };
+
+    const guestLogin = () => {
+        setUser({
+            name: 'Guest User',
+            role: 'guest',
+            avatar: `https://ui-avatars.com/api/?name=Guest+User&background=64748b&color=fff`
         });
     };
 
@@ -20,7 +46,7 @@ export function AuthProvider({ children }) {
     };
 
     return (
-        <AuthContext.Provider value={{ user, login, logout }}>
+        <AuthContext.Provider value={{ user, login, signup, guestLogin, logout }}>
             {children}
         </AuthContext.Provider>
     );

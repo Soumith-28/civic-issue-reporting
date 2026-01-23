@@ -10,6 +10,7 @@ import Footer from './components/Layout/Footer'
 import './index.css'
 import { IssueProvider } from './context/IssueContext';
 import { AuthProvider } from './context/AuthContext';
+import ProtectedRoute from './components/auth/ProtectedRoute';
 function App() {
   return (
     <IssueProvider>
@@ -18,8 +19,16 @@ function App() {
           <Nav />
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/admin" element={<AdminDashBoard />} />
+            <Route path="/dashboard" element={
+              <ProtectedRoute allowedRoles={['admin', 'community', 'guest']}>
+                <Dashboard />
+              </ProtectedRoute>
+            } />
+            <Route path="/admin" element={
+              <ProtectedRoute allowedRoles={['admin']}>
+                <AdminDashBoard />
+              </ProtectedRoute>
+            } />
             <Route path="/report-issue" element={<ReportIssue />} />
 
           </Routes>
