@@ -99,6 +99,9 @@ To verify the application functionalities:
 *   **Admin Email:** `admin@civicpulse.com`
 *   **Password:** `admin123`
 
+## Screenshots
+![Login](./assets/login.png)
+
 ## Live Demo
 
 - Frontend:https://civic-pulse-7xb6.vercel.app/
