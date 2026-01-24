@@ -24,8 +24,20 @@ export default function RecentActivity({ activities }) {
                                                 'bg-orange-100 text-orange-800'}`}>
                                         {activity.status}
                                     </span>
-                                    <span className="text-xs text-gray-400">{new Date(activity.timestamp).toLocaleDateString()}</span>
-                                    <span className="text-xs text-gray-400">{activity.location}</span>
+                                    <span className="text-xs text-gray-400">
+                                        {new Date(activity.createdAt || activity.timestamp).toLocaleString(undefined, {
+                                            year: 'numeric',
+                                            month: 'short',
+                                            day: 'numeric',
+                                            hour: '2-digit',
+                                            minute: '2-digit'
+                                        })}
+                                    </span>
+                                    <span className="text-xs text-gray-400 flex items-center gap-1">
+                                        <span className="truncate max-w-[100px]" title={activity.location}>
+                                            {activity.location || 'Unknown Location'}
+                                        </span>
+                                    </span>
                                 </div>
                             </div>
                         </div>

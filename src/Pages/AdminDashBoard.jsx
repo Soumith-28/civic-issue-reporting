@@ -174,7 +174,7 @@ export default function AdminDashBoard() {
                             </thead>
                             <tbody className="divide-y divide-gray-100">
                                 {filteredIssues.map((issue) => (
-                                    <tr key={issue.id} className="hover:bg-gray-50/50 transition-colors">
+                                    <tr key={issue._id} className="hover:bg-gray-50/50 transition-colors">
                                         <td className="px-6 py-4">
                                             <div className="flex flex-col">
                                                 <span className="font-medium text-gray-900 line-clamp-1">{issue.title}</span>
@@ -192,7 +192,7 @@ export default function AdminDashBoard() {
                                         <td className="px-6 py-4">
                                             <select
                                                 value={issue.status}
-                                                onChange={(e) => handleStatusChange(issue.id, e.target.value)}
+                                                onChange={(e) => handleStatusChange(issue._id, e.target.value)}
                                                 className="text-xs border-gray-200 rounded-md shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-white py-1 px-2"
                                             >
                                                 <option value="Open">Open</option>

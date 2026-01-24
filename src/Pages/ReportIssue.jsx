@@ -22,7 +22,23 @@ L.Icon.Default.mergeOptions({
 function LocationMarker({ position, setPosition }) {
     useMapEvents({
         click(e) {
-            setPosition(e.latlng);
+            // Fetch address from Nominatim
+            fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${e.latlng.lat}&lon=${e.latlng.lng}`)
+                .then(res => res.json())
+                .then(data => {
+                    setPosition({
+                        lat: e.latlng.lat,
+                        lng: e.latlng.lng,
+                        address: data.display_name || `Lat: ${e.latlng.lat.toFixed(4)}, Lng: ${e.latlng.lng.toFixed(4)}`
+                    });
+                })
+                .catch(() => {
+                    setPosition({
+                        lat: e.latlng.lat,
+                        lng: e.latlng.lng,
+                        address: `Lat: ${e.latlng.lat.toFixed(4)}, Lng: ${e.latlng.lng.toFixed(4)}`
+                    });
+                });
         },
     });
 
@@ -40,9 +56,9 @@ export default function ReportIssue() {
         if (!selectedLocation) return;
 
         const newIssue = {
-            id: Date.now(), // Simple ID generation
+            id: Date.now(), // Simple ID generation (backend will replace this mostly)
             ...formData,
-            location: `Lat: ${selectedLocation.lat.toFixed(4)}, Lng: ${selectedLocation.lng.toFixed(4)}`, // Basic location string
+            location: selectedLocation.address, // Use the fetched address
             coordinates: [selectedLocation.lat, selectedLocation.lng],
             status: 'Open',
             upvotes: 0,
@@ -89,7 +105,7 @@ export default function ReportIssue() {
                     <div className="">
                         <IssueForm
                             onSubmit={handleFormSubmit}
-                            locationSelected={!!selectedLocation}
+                            locationSelected={selectedLocation}
                         />
                     </div>
                 </div>

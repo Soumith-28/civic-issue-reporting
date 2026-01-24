@@ -88,11 +88,12 @@ export default function Dashboard() {
                                         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                                     />
                                     {issues.map(issue => (
-                                        <Marker key={issue.id} position={issue.coordinates}>
+                                        <Marker key={issue._id || issue.id} position={issue.coordinates || [0, 0]}>
                                             <Popup>
                                                 <div className="p-1">
                                                     <div className="font-bold text-sm mb-1">{issue.title}</div>
                                                     <div className="text-xs text-gray-600 mb-1">{issue.category}</div>
+                                                    <div className="text-xs text-gray-500 mb-2">{issue.location}</div>
                                                     <div className={`text-xs px-2 py-0.5 rounded-full inline-block ${issue.status === 'Resolved' ? 'bg-green-100 text-green-800' : 'bg-orange-100 text-orange-800'
                                                         }`}>
                                                         {issue.status}

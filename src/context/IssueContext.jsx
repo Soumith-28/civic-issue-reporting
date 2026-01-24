@@ -1,27 +1,78 @@
-import React, { createContext, useState, useContext } from 'react';
-import { mockIssues as initialIssues } from '../data/mockIssues';
+import React, { createContext, useState, useContext, useEffect } from 'react';
+
 
 const IssueContext = createContext();
 
 export function IssueProvider({ children }) {
-    const [issues, setIssues] = useState(initialIssues);
+    const [issues, setIssues] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
 
-    // Update the status of a specific issue
-    const updateIssueStatus = (id, newStatus) => {
-        setIssues(prevIssues =>
-            prevIssues.map(issue =>
-                issue.id === id ? { ...issue, status: newStatus } : issue
-            )
-        );
+    // Fetch issues from backend
+    useEffect(() => {
+        fetchIssues();
+    }, []);
+
+    const fetchIssues = async () => {
+        try {
+            const response = await fetch('http://localhost:5000/api/issues');
+            if (!response.ok) throw new Error('Failed to fetch issues');
+            const data = await response.json();
+            setIssues(data);
+            setLoading(false);
+        } catch (err) {
+            console.error(err);
+            setError(err.message);
+            setLoading(false);
+        }
     };
 
-    // Add a new issue (for future use)
-    const addIssue = (newIssue) => {
-        setIssues(prev => [newIssue, ...prev]);
+    // Update the status of a specific issue
+    const updateIssueStatus = async (id, newStatus) => {
+        try {
+            const response = await fetch(`http://localhost:5000/api/issues/${id}/status`, {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ status: newStatus }),
+            });
+
+            if (response.ok) {
+                const updatedIssue = await response.json();
+                setIssues(prevIssues =>
+                    prevIssues.map(issue =>
+                        issue._id === id || issue.id === id ? { ...issue, status: newStatus } : issue
+                    )
+                );
+            }
+        } catch (err) {
+            console.error("Error updating status:", err);
+        }
+    };
+
+    // Add a new issue
+    const addIssue = async (newIssue) => {
+        try {
+            const response = await fetch('http://localhost:5000/api/issues', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(newIssue),
+            });
+
+            if (response.ok) {
+                const savedIssue = await response.json();
+                setIssues(prev => [savedIssue, ...prev]);
+            }
+        } catch (err) {
+            console.error("Error adding issue:", err);
+        }
     };
 
     return (
-        <IssueContext.Provider value={{ issues, updateIssueStatus, addIssue }}>
+        <IssueContext.Provider value={{ issues, loading, error, updateIssueStatus, addIssue }}>
             {children}
         </IssueContext.Provider>
     );

@@ -70,7 +70,7 @@ export default function IssueForm({ onSubmit, locationSelected }) {
                     }`}>
                     <MapPin className="w-5 h-5 flex-shrink-0" />
                     <span className="text-sm font-medium">
-                        {locationSelected ? 'Location coordinates set from map' : 'Please click on the map to set location'}
+                        {locationSelected ? (locationSelected.address || `Selected: ${locationSelected.lat.toFixed(4)}, ${locationSelected.lng.toFixed(4)}`) : 'Please click on the map to set location'}
                     </span>
                 </div>
             </div>
