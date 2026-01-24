@@ -1,7 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Home from './pages/Home';
+import Home from "./pages/Home";
 import Dashboard from './pages/Dashboard';
 import AdminDashBoard from './pages/AdminDashBoard';
 import ReportIssue from './pages/ReportIssue';

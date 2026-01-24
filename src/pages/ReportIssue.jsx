@@ -52,7 +52,7 @@ export default function ReportIssue() {
     const { addIssue } = useIssues();
     const navigate = useNavigate();
 
-    const handleFormSubmit = (formData) => {
+    const handleFormSubmit = async (formData) => {
         if (!selectedLocation) return;
 
         const newIssue = {
@@ -67,7 +67,7 @@ export default function ReportIssue() {
             priority: 'Medium' // Default priority
         };
 
-        addIssue(newIssue);
+        await addIssue(newIssue);
         navigate('/dashboard');
     };
 
