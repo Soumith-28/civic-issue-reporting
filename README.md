@@ -1,4 +1,5 @@
 # CivicPulse
+> A civic-tech platform for transparent, location-based issue reporting and resolution.
 
 **CivicPulse** is a modern, community-driven platform designed to empower citizens to report, track, and resolve civic issues in their neighborhoods. By bridging the gap between the community and local authorities, CivicPulse ensures transparency and real-time action on infrastructure and public amenity concerns.
 
@@ -93,7 +94,12 @@ To verify the application functionalities:
 *   **Verify:** The status persists after refreshing the page.
 *   **Verify:** The status update is reflected on the Community details.
 
-## Default Credentials (if applicable)
+## Default Credentials 
 
 *   **Admin Email:** `admin@civicpulse.com`
 *   **Password:** `admin123`
+
+## Live Demo
+
+- Frontend:https://civic-pulse-7xb6.vercel.app/
+- Backend API: https://civicpulse-nneb.onrender.com
