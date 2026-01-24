@@ -1,4 +1,5 @@
 # CivicPulse
+> A civic-tech platform for transparent, location-based issue reporting and resolution.
 
 **CivicPulse** is a modern, community-driven platform designed to empower citizens to report, track, and resolve civic issues in their neighborhoods. By bridging the gap between the community and local authorities, CivicPulse ensures transparency and real-time action on infrastructure and public amenity concerns.
 
