@@ -8,14 +8,7 @@ Many civic issues go unreported or unresolved due to lack of visibility and acco
 CivicPulse provides a transparent, map-based platform that empowers citizens and enables authorities to act efficiently on real community problems.
 
 
-## Architecture Flow
 
-```mermaid
-graph LR
-    A[Frontend (React + Vite)] -->|REST API| B[Backend (Express.js)]
-    B -->|Mongoose| C[(MongoDB Atlas)]
-    B -->|Geocoding| D[OpenStreetMap API]
-```
 
 ## Key Features 
 
