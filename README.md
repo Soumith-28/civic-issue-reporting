@@ -93,7 +93,12 @@ To verify the application functionalities:
 *   **Verify:** The status persists after refreshing the page.
 *   **Verify:** The status update is reflected on the Community details.
 
-## Default Credentials (if applicable)
+## Default Credentials 
 
 *   **Admin Email:** `admin@civicpulse.com`
 *   **Password:** `admin123`
+
+## Live Demo
+
+- Frontend: https://your-vercel-link.vercel.app
+- Backend API: https://civicpulse-nneb.onrender.com
