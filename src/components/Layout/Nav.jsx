@@ -44,7 +44,7 @@ export default function CivicPulseNavbar() {
     <>
       {/* Navbar */}
       <nav
-        className={`fixed top-0 left-0 right-0 z-[1000] bg-white transition-shadow duration-300 ${scrolled ? 'shadow-md' : 'shadow-sm'
+        className={`fixed top-0 left-0 right-0 z-[1500] bg-white transition-shadow duration-300 ${scrolled ? 'shadow-md' : 'shadow-sm'
           }`}
         style={{ height: '64px' }}
       >
@@ -72,7 +72,7 @@ export default function CivicPulseNavbar() {
                 />
               </svg>
             </div>
-            <div className="hidden sm:block">
+            <div className="">
               <div className="font-bold text-gray-900 text-lg">CivicPulse</div>
               <div className="text-xs text-gray-500 -mt-1">Citizen Issues. Public Action.</div>
             </div>
@@ -190,7 +190,7 @@ export default function CivicPulseNavbar() {
 
       {/* Mobile Menu Overlay / Dropdown */}
       <div
-        className={`md:hidden fixed inset-x-0 top-[64px] bg-white shadow-lg transition-all duration-300 ease-in-out overflow-hidden z-[999] ${mobileMenuOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'
+        className={`md:hidden fixed inset-x-0 top-[64px] bg-white shadow-lg transition-all duration-300 ease-in-out overflow-hidden z-[1400] ${mobileMenuOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'
           }`}
       >
         <div className="px-4 py-6 space-y-5">

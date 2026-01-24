@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapContainer, TileLayer } from 'react-leaflet';
+import { MapContainer, TileLayer, ZoomControl } from 'react-leaflet';
 import { Link } from 'react-router-dom';
 import 'leaflet/dist/leaflet.css';
 import RoleSelectionModal from '../components/auth/RoleSelectionModal';
@@ -16,7 +16,7 @@ const CommunityMapHero = () => {
             <MapContainer
                 center={position}
                 zoom={12}
-                zoomControl={true}
+                zoomControl={false}
                 scrollWheelZoom={false}
                 className="absolute  w-full h-full"
             >
@@ -24,6 +24,7 @@ const CommunityMapHero = () => {
                     attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                     url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                 />
+                <ZoomControl position="bottomright" />
             </MapContainer>
 
             {/* Overlay Content */}
@@ -52,9 +53,7 @@ const Home = () => {
             <RoleSelectionModal />
             {/* Map Hero Section */}
             <CommunityMapHero />
-            {/* Issue Feed Section */}
-            <div className="max-w-6xl mx-auto px-4 py-12">
-            </div>
+
         </div>
     );
 };

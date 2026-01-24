@@ -67,16 +67,16 @@ export default function Dashboard() {
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
                     {/* Map Section - Takes up 2 columns on large screens */}
-                    <div className="lg:col-span-2 space-y-4">
-                        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
-                            <div className="flex items-center justify-between mb-4">
+                    <div className="lg:col-span-2 h-full">
+                        <div className="bg-white rounded-xl shadow-sm border border-gray-100 flex flex-col overflow-hidden h-full">
+                            <div className="p-5 flex items-center justify-between border-b border-gray-100">
                                 <h2 className="text-lg font-semibold text-gray-800 flex items-center gap-2">
                                     <MapPin className="w-5 h-5 text-gray-500" />
                                     Issue Map
                                 </h2>
                                 <span className="text-sm text-gray-500">Visualizing reported concerns</span>
                             </div>
-                            <div className="h-[500px] w-full rounded-lg overflow-hidden border border-gray-100 relative z-0">
+                            <div className="flex-1 min-h-[500px] w-full relative z-0">
                                 <MapContainer
                                     center={[12.9141, 74.8560]}
                                     zoom={13}

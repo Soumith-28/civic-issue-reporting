@@ -1,14 +1,7 @@
 import React from 'react';
 import { ArrowUp, ArrowDown, Minus } from 'lucide-react';
 
-/**
- * @param {Object} props
- * @param {string} props.title - Title of the statistic
- * @param {string|number} props.value - The main value to display
- * @param {LucideIcon} props.icon - Lucide icon component
- * @param {string} props.trend - Optional trend string (e.g. "+5% vs last week")
- * @param {string} props.color - Color theme for the icon/background (e.g. "blue", "green")
- */
+
 export default function StatCard({ title, value, icon: Icon, trend, color = "blue" }) {
     const colorClasses = {
         blue: "bg-blue-100 text-blue-600",

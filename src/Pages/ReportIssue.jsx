@@ -63,9 +63,9 @@ export default function ReportIssue() {
                     <p className="mt-2 text-gray-600">Spot a problem? Click on the map and tell us about it.</p>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 h-auto lg:h-[600px]">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
                     {/* Size Map Column */}
-                    <div className="rounded-xl overflow-hidden shadow-sm border border-gray-200 h-[400px] lg:h-full relative z-0">
+                    <div className="rounded-xl overflow-hidden shadow-sm border border-gray-200 h-[400px] lg:h-[600px] lg:sticky lg:top-24 relative z-0">
                         <MapContainer
                             center={[12.9141, 74.8560]} // Mangaluru
                             zoom={13}
@@ -86,7 +86,7 @@ export default function ReportIssue() {
                     </div>
 
                     {/* Form Column */}
-                    <div className="h-full overflow-y-auto">
+                    <div className="">
                         <IssueForm
                             onSubmit={handleFormSubmit}
                             locationSelected={!!selectedLocation}
