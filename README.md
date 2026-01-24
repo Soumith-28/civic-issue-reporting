@@ -1,25 +1,113 @@
 # CivicPulse
 
-## Admin Credentials
-To access the Admin Dashboard, use the following credentials:
-- **Email**: `admin@civicpulse.com`
-- **Password**: `admin123`
+**CivicPulse** is a modern, community-driven platform designed to empower citizens to report, track, and resolve civic issues in their neighborhoods. By bridging the gap between the community and local authorities, CivicPulse ensures transparency and real-time action on infrastructure and public amenity concerns.
 
-# React + Vite
+## Why CivicPulse?
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Many civic issues go unreported or unresolved due to lack of visibility and accountability.  
+CivicPulse provides a transparent, map-based platform that empowers citizens and enables authorities to act efficiently on real community problems.
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Architecture Flow
 
-## React Compiler
+```mermaid
+graph LR
+    A[Frontend (React + Vite)] -->|REST API| B[Backend (Express.js)]
+    B -->|Mongoose| C[(MongoDB Atlas)]
+    B -->|Geocoding| D[OpenStreetMap API]
+```
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Key Features 
 
-Note: This will impact Vite dev & build performances.
+*   **Real-time Dashboard:** Visualize community issues on an interactive map and activity feed.
+*   **Report Issues:** Users can pin exact locations on a map to report problems like potholes, streetlights, or sanitation issues.
+*   **Location Specificity:** Automatically fetches and displays precise addresses using Reverse Geocoding.
+*   **Admin Console:** Authorities can view, prioritize, and update the status of reported issues (Open -> In Progress -> Resolved).
+*   **Live Updates:** Status changes are reflected instantly across the platform.
 
-## Expanding the ESLint configuration
+## Technology Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+*   **Frontend:** React (Vite), Tailwind CSS, React Leaflet (Maps)
+*   **Backend:** Node.js, Express.js
+*   **Database:** MongoDB (Mongoose ODM)
+*   **API:** RESTful Architecture, OpenStreetMap Nominatim (Geocoding)
+
+## Deployment
+
+- Frontend: Vercel
+- Backend: Render
+- Database: MongoDB Atlas
+
+
+## Installation & Setup
+
+Follow these steps to get the project running locally.
+
+### Prerequisites
+*   Node.js (v16+)
+*   MongoDB Atlas URI (or local MongoDB)
+
+### 1. Backend Setup (Server)
+
+Navigate to the `server` directory and install dependencies:
+
+```bash
+cd server
+npm install
+```
+
+Create a `.env` file in the `server` directory:
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string_here
+```
+
+> ⚠️ **Important:** Never commit your `.env` file to GitHub.  
+> Make sure `.env` is added to `.gitignore`.
+
+Start the backend server:
+```bash
+npm run dev
+```
+*The server will start on `http://localhost:5000`*
+
+### 2. Frontend Setup (Client)
+
+Open a new terminal, navigate to the root directory (if not already there), and install dependencies:
+
+```bash
+cd ..  # if coming from server folder
+npm install
+```
+
+Start the frontend development server:
+```bash
+npm run dev
+```
+*The application will open at `http://localhost:5173`*
+
+## Verification Criteria
+
+To verify the application functionalities:
+
+### 1. Reporting an Issue
+*   Go to "Report Issue".
+*   Click anywhere on the map.
+*   **Verify:** The "Location" field updates with a specific address (e.g., "Main St, Mangaluru") instead of just coordinates.
+*   Fill in details and submit.
+
+### 2. Community Dashboard
+*   Go to the Home/Dashboard page.
+*   **Verify:** The new issue appears on the Map as a pin.
+*   **Verify:** The issue appears in "What's Happening Now?" with the correct **Date** (e.g., Oct 24, 2026) and **Time**.
+
+### 3. Admin Management
+*   Navigate to the Admin Dashboard (Login required if auth enabled).
+*   Change the status of an issue (e.g., Open -> Resolved).
+*   **Verify:** The status persists after refreshing the page.
+*   **Verify:** The status update is reflected on the Community details.
+
+## Default Credentials (if applicable)
+
+*   **Admin Email:** `admin@civicpulse.com`
+*   **Password:** `admin123`
