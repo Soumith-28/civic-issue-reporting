@@ -56,7 +56,7 @@ Start the backend server:
 ```bash
 npm run dev
 ```
-*The server will start on `http://localhost:5000`*
+
 
 ### 2. Frontend Setup (Client)
 
@@ -71,7 +71,7 @@ Start the frontend development server:
 ```bash
 npm run dev
 ```
-*The application will open at `http://localhost:5173`*
+
 
 ## Verification Criteria
 
@@ -101,6 +101,10 @@ To verify the application functionalities:
 
 ## Screenshots
 ![Login](./assets/login.png)
+![Report Issues](./assets/reportissues.png)
+![Community](./assets/community.png)
+![Home](./assets/homepage.png)
+![Authentication](./assets/authentication.png)
 
 ## Live Demo
 
