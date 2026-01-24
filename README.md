@@ -100,11 +100,11 @@ To verify the application functionalities:
 *   **Password:** `admin123`
 
 ## Screenshots
-![Login](./assets/login.png)
-![Report Issues](./assets/reportissues.png)
-![Community](./assets/community.png)
-![Home](./assets/homepage.png)
-![Authentication](./assets/authentication.png)
+![Login](/public/assets/login.png)
+![Report Issues](/public/assets/reportissues.png)
+![Community](/public/assets/community.png)
+![Home](/public/assets/homepage.png)
+![Authentication](/public/assets/authentication.png)
 
 ## Live Demo
 
