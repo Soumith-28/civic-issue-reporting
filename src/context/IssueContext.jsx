@@ -8,6 +8,9 @@ export function IssueProvider({ children }) {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
+    // Get API URL from environment variables or fallback to localhost
+    const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
     // Fetch issues from backend
     useEffect(() => {
         fetchIssues();
@@ -15,7 +18,7 @@ export function IssueProvider({ children }) {
 
     const fetchIssues = async () => {
         try {
-            const response = await fetch('http://localhost:5000/api/issues');
+            const response = await fetch(`${API_URL}/api/issues`);
             if (!response.ok) throw new Error('Failed to fetch issues');
             const data = await response.json();
             setIssues(data);
@@ -30,7 +33,7 @@ export function IssueProvider({ children }) {
     // Update the status of a specific issue
     const updateIssueStatus = async (id, newStatus) => {
         try {
-            const response = await fetch(`http://localhost:5000/api/issues/${id}/status`, {
+            const response = await fetch(`${API_URL}/api/issues/${id}/status`, {
                 method: 'PATCH',
                 headers: {
                     'Content-Type': 'application/json',
@@ -54,7 +57,7 @@ export function IssueProvider({ children }) {
     // Add a new issue
     const addIssue = async (newIssue) => {
         try {
-            const response = await fetch('http://localhost:5000/api/issues', {
+            const response = await fetch(`${API_URL}/api/issues`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

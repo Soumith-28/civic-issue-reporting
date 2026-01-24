@@ -1,7 +1,10 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 import { Github, Linkedin } from 'lucide-react';
 
 export default function CivicPulseFooter() {
+  const { user } = useAuth();
   return (
     <footer className="bg-white border-t border-gray-200 mt-auto">
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-10 md:py-12 lg:py-14">
@@ -44,30 +47,20 @@ export default function CivicPulseFooter() {
               Quick Links
             </h4>
             <nav className="flex flex-col gap-3">
-              <a
-                href="#"
-                className="text-sm text-gray-600 hover:text-blue-600 transition-colors"
-              >
+              <Link to="/" className="text-sm text-gray-600 hover:text-blue-600 transition-colors">
                 Home
-              </a>
-              <a
-                href="#"
-                className="text-sm text-gray-600 hover:text-blue-600 transition-colors"
-              >
+              </Link>
+              <Link to="/report-issue" className="text-sm text-gray-600 hover:text-blue-600 transition-colors">
                 Report Issue
-              </a>
-              <a
-                href="#"
-                className="text-sm text-gray-600 hover:text-blue-600 transition-colors"
-              >
-                Dashboard
-              </a>
-              <a
-                href="#"
-                className="text-sm text-gray-600 hover:text-blue-600 transition-colors"
-              >
-                Admin Panel
-              </a>
+              </Link>
+              <Link to="/dashboard" className="text-sm text-gray-600 hover:text-blue-600 transition-colors">
+                Community
+              </Link>
+              {user && user.role === 'admin' && (
+                <Link to="/admin" className="text-sm text-gray-600 hover:text-blue-600 transition-colors">
+                  Admin Panel
+                </Link>
+              )}
             </nav>
           </div>
 

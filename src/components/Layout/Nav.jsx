@@ -107,15 +107,17 @@ export default function CivicPulseNavbar() {
             >
               Community
             </Link>
-            <Link
-              to="/admin"
-              className={`text-sm font-medium transition-colors ${activeLink === 'admin'
-                ? 'text-blue-600'
-                : 'text-gray-600 hover:text-gray-900'
-                }`}
-            >
-              Admin
-            </Link>
+            {user && user.role === 'admin' && (
+              <Link
+                to="/admin"
+                className={`text-sm font-medium transition-colors ${activeLink === 'admin'
+                  ? 'text-blue-600'
+                  : 'text-gray-600 hover:text-gray-900'
+                  }`}
+              >
+                Admin
+              </Link>
+            )}
           </div>
 
           {/* Right: User Action + Mobile Hamburger */}
@@ -164,8 +166,17 @@ export default function CivicPulseNavbar() {
                       }}
                       className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 flex items-center gap-2"
                     >
-                      <LogOut className="w-4 h-4" />
-                      Sign Out
+                      {user.role === 'guest' ? (
+                        <>
+                          <LogOut className="w-4 h-4 rotate-180" />
+                          Exit Guest Mode
+                        </>
+                      ) : (
+                        <>
+                          <LogOut className="w-4 h-4" />
+                          Sign Out
+                        </>
+                      )}
                     </button>
                   </div>
                 )}
@@ -224,15 +235,17 @@ export default function CivicPulseNavbar() {
             Community
           </Link>
 
-          <Link
-            to="/admin"
-            className={`block w-full text-left text-base font-medium py-2 px-4 rounded-lg transition-colors ${activeLink === 'admin'
-              ? 'bg-blue-50 text-blue-700'
-              : 'text-gray-700 hover:bg-gray-100'
-              }`}
-          >
-            Admin
-          </Link>
+          {user && user.role === 'admin' && (
+            <Link
+              to="/admin"
+              className={`block w-full text-left text-base font-medium py-2 px-4 rounded-lg transition-colors ${activeLink === 'admin'
+                ? 'bg-blue-50 text-blue-700'
+                : 'text-gray-700 hover:bg-gray-100'
+                }`}
+            >
+              Admin
+            </Link>
+          )}
 
           {/* Guest mode notice in mobile menu */}
           <div className="pt-4 border-t border-gray-200">
@@ -252,8 +265,17 @@ export default function CivicPulseNavbar() {
                   }}
                   className="w-full flex items-center gap-2 text-red-600 px-2 py-2 text-sm font-medium hover:bg-red-50 rounded-lg transition-colors"
                 >
-                  <LogOut className="w-4 h-4" />
-                  Sign Out
+                  {user.role === 'guest' ? (
+                    <>
+                      <LogOut className="w-4 h-4 rotate-180" />
+                      Exit Guest Mode
+                    </>
+                  ) : (
+                    <>
+                      <LogOut className="w-4 h-4" />
+                      Sign Out
+                    </>
+                  )}
                 </button>
               </div>
             ) : (
