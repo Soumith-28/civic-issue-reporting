@@ -101,5 +101,5 @@ To verify the application functionalities:
 
 ## Live Demo
 
-- Frontend: https://your-vercel-link.vercel.app
+- Frontend: civic-pulse-7xb6.vercel.app/
 - Backend API: https://civicpulse-nneb.onrender.com
