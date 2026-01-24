@@ -49,14 +49,7 @@ cd server
 npm install
 ```
 
-Create a `.env` file in the `server` directory:
-```env
-PORT=5000
-MONGO_URI=your_mongodb_connection_string_here
-```
 
-> ⚠️ **Important:** Never commit your `.env` file to GitHub.  
-> Make sure `.env` is added to `.gitignore`.
 
 Start the backend server:
 ```bash
