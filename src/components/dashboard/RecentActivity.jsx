@@ -12,7 +12,7 @@ export default function RecentActivity({ activities }) {
             </div>
             <div className="divide-y divide-gray-100">
                 {activities.map((activity) => (
-                    <div key={activity.id} className="p-5 hover:bg-gray-50 transition-colors">
+                    <div key={activity._id || activity.id} className="p-5 hover:bg-gray-50 transition-colors">
                         <div className="flex justify-between items-start">
                             <div>
                                 <h4 className="font-medium text-gray-900 line-clamp-1">{activity.title}</h4>

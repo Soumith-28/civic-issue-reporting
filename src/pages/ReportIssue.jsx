@@ -111,8 +111,12 @@ export default function ReportIssue() {
             priority: 'Medium' // Default priority
         };
 
-        await addIssue(newIssue);
-        navigate('/dashboard');
+        const success = await addIssue(newIssue);
+        if (success) {
+            navigate('/dashboard');
+        } else {
+            alert('Failed to submit issue. Please check your connection or try again later.');
+        }
     };
 
     return (

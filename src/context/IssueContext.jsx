@@ -68,9 +68,12 @@ export function IssueProvider({ children }) {
             if (response.ok) {
                 const savedIssue = await response.json();
                 setIssues(prev => [savedIssue, ...prev]);
+                return true;
             }
+            return false;
         } catch (err) {
             console.error("Error adding issue:", err);
+            return false;
         }
     };
 
