@@ -9,6 +9,7 @@ import autoTable from 'jspdf-autotable';
 export default function AdminDashBoard() {
     const { issues, updateIssueStatus } = useIssues();
     const [filter, setFilter] = useState('All');
+    const [searchQuery, setSearchQuery] = useState('');
 
     const handleExport = () => {
         try {
@@ -81,9 +82,13 @@ export default function AdminDashBoard() {
         }
     };
 
-    const filteredIssues = filter === 'All'
-        ? issues
-        : issues.filter(i => i.status === filter);
+    const filteredIssues = issues.filter(issue => {
+        const matchesFilter = filter === 'All' || issue.status === filter;
+        const matchesSearch = issue.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            issue.location.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            issue.category.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesFilter && matchesSearch;
+    });
 
     const getPriorityColor = (priority) => {
         switch (priority) {
@@ -148,6 +153,8 @@ export default function AdminDashBoard() {
                                 type="text"
                                 placeholder="Search issues..."
                                 className="text-sm border-none focus:ring-0 w-full sm:w-64 placeholder-gray-400"
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
                             />
                         </div>
 
