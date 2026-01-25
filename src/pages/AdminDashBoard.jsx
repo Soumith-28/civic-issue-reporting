@@ -33,13 +33,17 @@ export default function AdminDashBoard() {
             }
 
             issues.forEach(issue => {
+                const dateStr = issue.createdAt
+                    ? new Date(issue.createdAt).toLocaleDateString()
+                    : (issue.timestamp ? new Date(issue.timestamp).toLocaleDateString() : 'N/A');
+
                 const issueData = [
                     issue.title,
-                    issue.location,
+                    issue.location || 'Unknown Location',
                     issue.category,
                     issue.priority,
                     issue.status,
-                    issue.date || new Date(issue.timestamp).toLocaleDateString()
+                    dateStr
                 ];
                 tableRows.push(issueData);
             });
@@ -70,8 +74,11 @@ export default function AdminDashBoard() {
     const pendingCount = issues.filter(i => i.status === 'Open').length;
     const resolvedCount = issues.filter(i => i.status === 'Resolved').length;
 
-    const handleStatusChange = (id, newStatus) => {
-        updateIssueStatus(id, newStatus);
+    const handleStatusChange = async (id, newStatus) => {
+        const success = await updateIssueStatus(id, newStatus);
+        if (!success) {
+            alert('Failed to update status. Please try again.');
+        }
     };
 
     const filteredIssues = filter === 'All'
@@ -173,15 +180,17 @@ export default function AdminDashBoard() {
                             </thead>
                             <tbody className="divide-y divide-gray-100">
                                 {filteredIssues.map((issue) => (
-                                    <tr key={issue._id} className="hover:bg-gray-50/50 transition-colors">
+                                    <tr key={issue._id || issue.id} className="hover:bg-gray-50/50 transition-colors">
                                         <td className="px-6 py-4">
                                             <div className="flex flex-col">
                                                 <span className="font-medium text-gray-900 line-clamp-1">{issue.title}</span>
-                                                <span className="text-xs text-gray-500 mt-0.5">{issue.date} • {issue.category}</span>
+                                                <span className="text-xs text-gray-500 mt-0.5">
+                                                    {issue.createdAt ? new Date(issue.createdAt).toLocaleDateString() : (issue.timestamp ? new Date(issue.timestamp).toLocaleDateString() : 'N/A')} • {issue.category}
+                                                </span>
                                             </div>
                                         </td>
                                         <td className="px-6 py-4 text-sm text-gray-600">
-                                            {issue.location}
+                                            {issue.location || 'Unknown'}
                                         </td>
                                         <td className="px-6 py-4">
                                             <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getPriorityColor(issue.priority)}`}>
@@ -191,7 +200,7 @@ export default function AdminDashBoard() {
                                         <td className="px-6 py-4">
                                             <select
                                                 value={issue.status}
-                                                onChange={(e) => handleStatusChange(issue._id, e.target.value)}
+                                                onChange={(e) => handleStatusChange(issue._id || issue.id, e.target.value)}
                                                 className="text-xs border-gray-200 rounded-md shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-white py-1 px-2"
                                             >
                                                 <option value="Open">Open</option>

@@ -45,12 +45,15 @@ export function IssueProvider({ children }) {
                 const updatedIssue = await response.json();
                 setIssues(prevIssues =>
                     prevIssues.map(issue =>
-                        issue._id === id || issue.id === id ? { ...issue, status: newStatus } : issue
+                        (issue._id === id || issue.id === id) ? { ...issue, status: newStatus } : issue
                     )
                 );
+                return true;
             }
+            return false;
         } catch (err) {
             console.error("Error updating status:", err);
+            return false;
         }
     };
 
