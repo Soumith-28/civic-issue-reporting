@@ -24,6 +24,11 @@ const issueSchema = mongoose.Schema({
         type: String,
         default: 'Unknown Location'
     },
+    priority: {
+        type: String,
+        enum: ['Critical', 'High', 'Medium', 'Low'],
+        default: 'Medium'
+    },
     coordinates: {
         type: [Number], // [lat, lng]
         required: false

@@ -169,7 +169,6 @@ export default function AdminDashBoard() {
                                     <th className="px-6 py-4">Location</th>
                                     <th className="px-6 py-4">Priority</th>
                                     <th className="px-6 py-4">Status</th>
-                                    <th className="px-6 py-4 text-right">Actions</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-gray-100">
@@ -199,11 +198,6 @@ export default function AdminDashBoard() {
                                                 <option value="In Progress">In Progress</option>
                                                 <option value="Resolved">Resolved</option>
                                             </select>
-                                        </td>
-                                        <td className="px-6 py-4 text-right">
-                                            <button className="text-blue-600 hover:text-blue-800 text-xs font-medium hover:underline">
-                                                View Details
-                                            </button>
                                         </td>
                                     </tr>
                                 ))}

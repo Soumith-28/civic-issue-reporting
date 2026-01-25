@@ -16,7 +16,7 @@ export default function RecentActivity({ activities }) {
                         <div className="flex justify-between items-start">
                             <div>
                                 <h4 className="font-medium text-gray-900 line-clamp-1">{activity.title}</h4>
-                                <p className="text-sm text-gray-500 mt-1 line-clamp-2">{activity.description}</p>
+                                <p className="text-sm text-gray-500 mt-1">{activity.description}</p>
                                 <div className="flex items-center gap-3 mt-3">
                                     <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
                     ${activity.status === 'Resolved' ? 'bg-green-100 text-green-800' :

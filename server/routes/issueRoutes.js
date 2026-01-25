@@ -18,7 +18,7 @@ router.get('/', async (req, res) => {
 // @route   POST /api/issues
 // @access  Public
 router.post('/', async (req, res) => {
-    const { title, category, description, coordinates, location } = req.body;
+    const { title, category, description, coordinates, location, priority } = req.body;
 
     // Basic validation
     if (!title || !description || !category) {
@@ -33,6 +33,7 @@ router.post('/', async (req, res) => {
             coordinates, // Expecting [lat, lng]
             location,    // Expecting string address
             status: 'Open',
+            priority: priority || 'Medium',
             image: req.body.image
         });
 
