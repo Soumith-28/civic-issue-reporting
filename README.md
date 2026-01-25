@@ -63,7 +63,7 @@ npm run dev
 Open a new terminal, navigate to the root directory (if not already there), and install dependencies:
 
 ```bash
-cd ..  # if coming from server folder
+cd ..
 npm install
 ```
 
@@ -110,3 +110,6 @@ To verify the application functionalities:
 
 - Frontend:https://civic-pulse-7xb6.vercel.app/
 - Backend API: https://civicpulse-nneb.onrender.com
+
+## Team 
+Solo (Minora Dias - Student @SJEC)
