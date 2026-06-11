@@ -71,7 +71,7 @@ export default function CivicPulseFooter() {
                 Built for civic engagement
               </p>
               <p className="text-sm text-gray-500 font-medium">
-                Hackathon Project • 2026
+                  • 2026
               </p>
             </div>
 
@@ -93,7 +93,7 @@ export default function CivicPulseFooter() {
             </div>
 
             <p className="text-xs md:text-sm text-gray-500">
-              © {new Date().getFullYear()} CivicPulse. All rights reserved.
+              © {new Date().getFullYear()} UrabanEye. All rights reserved.
             </p>
           </div>
         </div>

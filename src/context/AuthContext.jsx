@@ -15,11 +15,11 @@ export function AuthProvider({ children }) {
 
         // Mock login logic
         setUser({
-            name: role === 'admin' ? 'Administrator' : 'Minora Dias',
+            name: role === 'admin' ? 'Administrator' : '',
             email: email,
             role: role,
             // Using a nice avatar generator
-            avatar: `https://ui-avatars.com/api/?name=${role === 'admin' ? 'Admin' : 'Minora+Dias'}&background=${role === 'admin' ? '4f46e5' : '2563eb'}&color=fff`
+            
         });
     };
 

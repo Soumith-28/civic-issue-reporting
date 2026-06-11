@@ -73,7 +73,7 @@ export default function CivicPulseNavbar() {
               </svg>
             </div>
             <div className="">
-              <div className="font-bold text-gray-900 text-lg">CivicPulse</div>
+              <div className="font-bold text-gray-900 text-lg">UrbanEye</div>
               <div className="text-xs text-gray-500 -mt-1">Citizen Issues. Public Action.</div>
             </div>
           </Link>

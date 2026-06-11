@@ -19,7 +19,7 @@ export default function AdminDashBoard() {
 
             // Add Title
             doc.setFontSize(18);
-            doc.text('CivicPulse Community Issues Report', 14, 22);
+            doc.text('UrbanEye Community Issues Report', 14, 22);
 
             // Add Date
             doc.setFontSize(11);

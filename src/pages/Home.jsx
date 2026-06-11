@@ -31,10 +31,10 @@ const CommunityMapHero = () => {
             <div className="absolute inset-0 bg-black/30 flex flex-col items-center justify-center text-white z-[500] pointer-events-none">
                 <div className="text-center px-4 animate-fade-in-up">
                     <h1 className="text-4xl md:text-6xl font-bold mb-4 drop-shadow-lg tracking-tight">
-                        CivicPulse
+                        UrbanEye
                     </h1>
                     <p className="text-lg md:text-2xl font-light drop-shadow-md max-w-2xl mx-auto">
-                        CivicPulse is a community-driven platform that lets citizens report local issues, support public concerns, and promote civic transparency through shared updates and collective participation..
+                        UrbanEye is a community-driven platform that lets citizens report local issues, support public concerns, and promote civic transparency through shared updates and collective participation..
                     </p>
                     <div className="mt-8 pointer-events-auto">
                         <Link to="/report-issue" className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-full shadow-lg transition-all transform hover:scale-105">

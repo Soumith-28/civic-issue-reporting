@@ -40,7 +40,7 @@ export default function RoleSelectionModal() {
         <div className="fixed inset-0 z-[2000] flex items-center justify-center p-4 bg-slate-900/90 backdrop-blur-md">
             <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
                 <div className="p-6 md:p-10 text-center">
-                    <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2 md:mb-3">Welcome to CivicPulse</h1>
+                    <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2 md:mb-3">Welcome to UrbanEye</h1>
                     <p className="text-gray-500 mb-6 md:mb-10 max-w-md mx-auto text-sm md:text-base">
                         Please select how you would like to access the platform.
                     </p>
